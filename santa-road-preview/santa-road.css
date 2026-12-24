@@ -7,7 +7,7 @@
 /* The blue footer highway truck is left as it is until Bruno confirms whether it should be hidden too. */
 
 /* Santa rides inside .nh-road, so he follows the road when the header steps aside on scroll down. */
-.afd-rs { position: absolute; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none !important; --w: 104px; --dur: 16s; }
+.afd-rs { position: absolute; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none !important; --w: clamp(250px, 20vw, 290px); --dur: 22s; }
 .afd-rs * { pointer-events: none !important; }
 .afd-rs-run { position: absolute; left: 0; bottom: 0; width: var(--w); will-change: transform;
   animation: afd-rs-drive var(--dur) linear infinite; }
@@ -28,8 +28,8 @@
 @keyframes afd-rs-bob { from { transform: translateY(0); } to { transform: translateY(-1px); } }
 @keyframes afd-rs-sway { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
 
-@media (max-width: 820px) { .afd-rs { --w: 80px; --dur: 12s; } }
-@media (max-width: 560px) { .afd-rs { --w: 74px; --dur: 11s; } }
+@media (max-width: 820px) { .afd-rs { --w: 224px; --dur: 16s; } }
+@media (max-width: 560px) { .afd-rs { --w: 212px; --dur: 15s; } }
 
 @media (prefers-reduced-motion: reduce) {
   .afd-rs-run, .afd-rs-bob, .afd-rs .afd-xm-wheel, .afd-rs .afd-xm-tree { animation: none !important; }
