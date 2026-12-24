@@ -1,0 +1,43 @@
+/* AFD Christmas preview: Santa driving his AFD rig (cab with AFD logo, Christmas tree on the trailer)
+   along the little yellow road at the bottom of the header. Preview only. */
+
+/* Saved for after the season: hide the yellow header truck.
+   Hidden only, not removed, so both come back by deleting this file. */
+.nh-road-truck { visibility: hidden !important; }
+/* The blue footer highway truck is left as it is until Bruno confirms whether it should be hidden too. */
+
+/* Santa rides inside .nh-road, so he follows the road when the header steps aside on scroll down. */
+.afd-rs { position: absolute; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none !important; --w: 104px; --dur: 16s; }
+.afd-rs * { pointer-events: none !important; }
+.afd-rs-run { position: absolute; left: 0; bottom: 0; width: var(--w); will-change: transform;
+  animation: afd-rs-drive var(--dur) linear infinite; }
+/* rig viewBox 0 0 372 150; wheel bottoms at y=140.2, so the wheels touch the road line (top of the 3px road) */
+.afd-rs-rig { display: block; width: var(--w); height: auto; overflow: visible;
+  margin-bottom: calc(var(--w) * -9.8 / 372 + 1px);
+  filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.55)); }
+.afd-rs-bob { animation: afd-rs-bob .5s ease-in-out infinite alternate; will-change: transform; }
+.afd-rs .afd-xm-wheel { transform-box: view-box; transform-origin: var(--cx) var(--cy); animation: afd-rs-spin var(--dur) linear infinite; }
+.afd-rs .afd-xm-tree { transform-box: view-box; transform-origin: 117px 99px; animation: afd-rs-sway 2.8s ease-in-out infinite alternate; }
+@keyframes afd-rs-drive {
+  0% { transform: translate3d(calc(-1 * var(--w) - 6px), 0, 0); opacity: 0; }
+  2% { opacity: 1; }
+  92% { opacity: 1; }
+  96%, 100% { transform: translate3d(100vw, 0, 0); opacity: 0; }
+}
+@keyframes afd-rs-spin { 0% { transform: rotate(0deg); } 96%, 100% { transform: rotate(calc(var(--turns, 30) * 360deg)); } }
+@keyframes afd-rs-bob { from { transform: translateY(0); } to { transform: translateY(-1px); } }
+@keyframes afd-rs-sway { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+
+@media (max-width: 820px) { .afd-rs { --w: 80px; --dur: 12s; } }
+@media (max-width: 560px) { .afd-rs { --w: 74px; --dur: 11s; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .afd-rs-run, .afd-rs-bob, .afd-rs .afd-xm-wheel, .afd-rs .afd-xm-tree { animation: none !important; }
+  .afd-rs-run { transform: translate3d(calc(50vw - var(--w) / 2), 0, 0); opacity: 1; }
+}
+@media print { .afd-rs { display: none; } }
+
+/* Keep Santa behind the white logo plate and the header links/buttons, so he passes behind them
+   instead of covering them (he comes out from behind the logo plate on the left). */
+.site-header .header-inner { position: relative; z-index: 2; }
+.site-header .nh-road { z-index: 1; }

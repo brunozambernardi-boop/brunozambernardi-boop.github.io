@@ -1,0 +1,85 @@
+/* AFD Christmas: Santa driving an AFD semi with a Christmas tree on the flatbed.
+   Preview only. Seasonal; planned auto-off at Dec 27, 2026 00:00 America/Chicago (end of Dec 26). */
+.afd-xm{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;pointer-events:none!important;z-index:1;overflow:hidden;contain:strict;transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;--w:264px;--top:120px;--dur:24s;--turns:31}
+.afd-xm *{pointer-events:none!important}
+.afd-xm svg{shape-rendering:geometricPrecision;overflow:visible;display:block}
+.afd-xm-run{position:absolute;left:0;top:var(--top);width:var(--w);will-change:transform;animation:afd-xm-drive var(--dur) linear infinite}
+.afd-xm-bob{animation:afd-xm-bob .62s ease-in-out infinite alternate;will-change:transform}
+.afd-xm-rig{width:var(--w);height:auto;filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.45))}
+.afd-xm-wheel{transform-box:view-box;transform-origin:var(--cx) var(--cy);animation:afd-xm-spin var(--dur) linear infinite}
+.afd-xm-tree{transform-box:view-box;transform-origin:117px 99px;animation:afd-xm-sway 2.8s ease-in-out infinite alternate;will-change:transform}
+/* travel: eased start and stop happen off-screen; constant cruise across the visible area */
+@keyframes afd-xm-drive{
+  0%{transform:translate3d(calc(-1 * var(--w) - 24px),0,0);animation-timing-function:cubic-bezier(.4,0,.7,.5)}
+  8%{transform:translate3d(-30px,0,0);animation-timing-function:linear}
+  84%{transform:translate3d(calc(100vw - var(--w) + 30px),0,0);animation-timing-function:cubic-bezier(.3,.5,.6,1)}
+  92%,100%{transform:translate3d(calc(100vw + 24px),0,0)}
+}
+@keyframes afd-xm-spin{
+  0%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.4,0,.7,.5)}
+  8%{transform:rotate(calc(var(--turns) * 28.8deg));animation-timing-function:linear}
+  84%{transform:rotate(calc(var(--turns) * 331.2deg));animation-timing-function:cubic-bezier(.3,.5,.6,1)}
+  92%,100%{transform:rotate(calc(var(--turns) * 360deg))}
+}
+@keyframes afd-xm-bob{from{transform:translateY(0)}to{transform:translateY(-1.3px)}}
+@keyframes afd-xm-sway{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
+@media (max-width:1180px){.afd-xm{--w:220px;--top:120px;--dur:21s;--turns:20}}
+@media (max-width:820px){.afd-xm{--w:184px;--top:95px;--dur:18s;--turns:13}}
+@media (max-width:420px){.afd-xm{--w:172px;--top:95px;--dur:17s;--turns:13.5}}
+@media (prefers-reduced-motion:reduce){
+  .afd-xm-run,.afd-xm-bob,.afd-xm-wheel,.afd-xm-tree{animation:none!important}
+  .afd-xm-run{transform:translate3d(calc(100vw - var(--w) - 28px),0,0)}
+}
+@media print{.afd-xm{display:none}}
+
+/* Same layering as the Halloween decorations: overlay at z-index 1, page content lifted to 2 so the truck passes behind it. */
+body :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,a,button,input,select,textarea,img,picture,video,svg,figure,form,table,.stat):not(.afd-xm *):not(.site-header *):not(.yt-embed iframe):not(.sr-only):not(.yt-play-icon):not(.safety-bg):not(.hero-overlay):not(.stats-bg):not(.freight-bg):not(.nh-hwy *){position:relative;z-index:2}
+body :is(.hero,.page-hero,.freight-band){isolation:auto}
+body :is(.steps-band,.stats,.safety-band,.cta-band){position:relative;z-index:2}
+body :is(.hero-content,.reveal,.form-card,.step-num,.panel,.feature-tile,.need-card,.story-card,.card,.faq-item,.cred,.pillar,.svc-card,.area-panel):not(.afd-xm *){position:relative;z-index:2}
+body :is(.nh-callbar,.nh-lightbox,.nav.open){z-index:90}
+
+/* Current site (Dec 2026): most sections carry .reveal, whose transform makes the whole section one layer.
+   Lifted sections would hide the truck behind their plain background. Let sections stay unlifted so their
+   background paints below the truck, and lift only the content inside (text, photos, cards, buttons). */
+body main section.reveal, body footer.reveal{z-index:auto!important}
+body main .reveal.is-in, body footer .reveal.is-in{transform:none!important;translate:none!important;will-change:auto!important}
+body main :is(.stats,.safety-band,.steps-band,.cta-band,.freight-band){isolation:auto!important;z-index:auto!important}
+body main :is(section,div,article).reveal:not(.is-in){opacity:1}
+
+/* Falling snow across the whole page. Preview only. Small flakes, a few pixels across.
+   The snow layer (z-index 1) sits above plain section backgrounds and below the Santa truck and all
+   page content (text, buttons, links, logos, images, cards are lifted to z-index 2), so the flakes
+   pass behind the letters and graphics themselves; no mask cut-outs are needed. */
+.afd-snow{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;pointer-events:none!important;z-index:1;overflow:hidden;contain:strict}
+.afd-snow *{pointer-events:none!important}
+.afd-snow-l{position:absolute;left:-40px;right:-40px;top:-100vh;top:-100dvh;height:300vh;height:300dvh;background-repeat:repeat;will-change:transform}
+/* near flakes: ~5px, soft white core with a faint cool-blue rim so they read on light and dark areas */
+.afd-snow-a{background-image:
+  radial-gradient(circle 2.6px,rgba(255,255,255,.95) 0 45%,rgba(120,165,210,.55) 78%,rgba(120,165,210,0) 100%),
+  radial-gradient(circle 2.3px,rgba(255,255,255,.9) 0 45%,rgba(120,165,210,.5) 78%,rgba(120,165,210,0) 100%),
+  radial-gradient(circle 2.8px,rgba(255,255,255,.95) 0 45%,rgba(120,165,210,.55) 78%,rgba(120,165,210,0) 100%),
+  radial-gradient(circle 2.2px,rgba(255,255,255,.9) 0 45%,rgba(120,165,210,.5) 78%,rgba(120,165,210,0) 100%);
+  background-size:170px 190px,170px 190px,230px 190px,230px 190px;
+  background-position:20px 30px,110px 140px,70px 60px,190px 150px;
+  animation:afd-snow-near 19s linear infinite}
+/* far flakes: ~3px, slower, fainter */
+.afd-snow-b{background-image:
+  radial-gradient(circle 1.7px,rgba(255,255,255,.85) 0 45%,rgba(110,155,200,.5) 80%,rgba(110,155,200,0) 100%),
+  radial-gradient(circle 1.5px,rgba(255,255,255,.8) 0 45%,rgba(110,155,200,.45) 80%,rgba(110,155,200,0) 100%),
+  radial-gradient(circle 1.8px,rgba(255,255,255,.85) 0 45%,rgba(110,155,200,.5) 80%,rgba(110,155,200,0) 100%),
+  radial-gradient(circle 1.4px,rgba(255,255,255,.8) 0 45%,rgba(110,155,200,.45) 80%,rgba(110,155,200,0) 100%),
+  radial-gradient(circle 1.6px,rgba(255,255,255,.8) 0 45%,rgba(110,155,200,.45) 80%,rgba(110,155,200,0) 100%);
+  background-size:120px 130px,120px 130px,160px 130px,160px 130px,90px 130px;
+  background-position:10px 20px,75px 90px,40px 110px,130px 40px,55px 70px;
+  animation:afd-snow-far 31s linear infinite}
+/* each loop moves exactly one tile height (190px / 130px), so the repeat is seamless */
+@keyframes afd-snow-near{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,190px,0)}}
+@keyframes afd-snow-far{from{transform:translate3d(0,0,0)}to{transform:translate3d(18px,130px,0)}}
+@media (max-width:820px){.afd-snow-a{opacity:.95}.afd-snow-b{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.afd-snow-l{animation:none!important}}
+@media print{.afd-snow{display:none}}
+
+/* Footer text and the Services equipment chips were not lifted above the decoration layer; lift them so snow and truck pass behind. */
+body footer :is(address,span,small){position:relative;z-index:2}
+body .equip-chip{position:relative;z-index:2}

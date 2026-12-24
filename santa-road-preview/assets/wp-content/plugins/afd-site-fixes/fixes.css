@@ -1,0 +1,44 @@
+/* AFD site fixes, Dec 22 2026. */
+
+/* Fix 3: hide the whole Contact Form 7 honeypot block, label included.
+   The input stays in the form, so the spam trap still works. */
+.wpcf7 .hp,
+.wpcf7 .hp * {
+  position: absolute !important;
+  left: -9999px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Fix 4: phone/tablet menu clipped to the header.
+   The header's backdrop-filter made it the containing block for the fixed .nav.open panel.
+   Move the blur and background onto a ::before layer so the header keeps its blur
+   and the open menu is positioned against the screen again. */
+@media (max-width: 1180px) {
+  .site-header {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(8, 17, 27, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    pointer-events: none;
+    transition: background 0.35s, box-shadow 0.35s;
+  }
+  .site-header.nh-solid::before {
+    background: rgba(8, 17, 27, 0.96);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+}
